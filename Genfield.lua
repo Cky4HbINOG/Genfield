@@ -6149,7 +6149,7 @@ local function gfDecorateWindow(window, settings)
         RayfieldLibrary:Destroy()
     end
 
-    if self._genfieldConfiguration.customFolder then
+   if window._genfieldConfiguration.customFolder then
         configFolder = "Genfield/" .. gfSanitizeName(self._genfieldConfiguration.customFolder)
     end
 

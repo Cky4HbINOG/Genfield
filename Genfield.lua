@@ -1011,7 +1011,7 @@ do
 					while true do
 						local id = nextToFetch()
 						if not id then break end
-						-- a failed request can hand back a nil/empty Body — never pass that to writefile
+						-- a failed request can hand back a nil/empty Body вЂ” never pass that to writefile
 						local ok, res = pcall(requestFunc, {Url = assetFiles[id], Method = "GET"})
 						if ok and type(res) == "table" and type(res.Body) == "string" and #res.Body > 0 then
 							pcall(writefile, AssetPath.."/"..tostring(id)..".png", res.Body)
@@ -5238,7 +5238,7 @@ local function gfMakeCollapsibleSection(tab, props)
     gfCorner(header, 6)
     gfStroke(header, theme.SecondaryElementStroke or theme.ElementStroke, 0.35)
     local title = gfText(header, props.name or props.Name or "Section", UDim2.new(0, 12, 0, 0), UDim2.new(1, -42, 1, 0), 13, theme.TextColor, true)
-    local arrow = gfText(header, (props.collapsed or props.Collapsed) and "+" or "−", UDim2.new(1, -28, 0, 0), UDim2.new(0, 18, 1, 0), 18, theme.TextColor, true, Enum.TextXAlignment.Center)
+    local arrow = gfText(header, (props.collapsed or props.Collapsed) and "+" or "в€’", UDim2.new(1, -28, 0, 0), UDim2.new(0, 18, 1, 0), 18, theme.TextColor, true, Enum.TextXAlignment.Center)
     local body = gfCreate("Frame", {
         Name = "Content",
         Position = UDim2.new(0, 0, 0, 38),
@@ -5256,7 +5256,7 @@ local function gfMakeCollapsibleSection(tab, props)
     local function setCollapsed(collapsed)
         section.collapsed = collapsed == true
         body.Visible = not section.collapsed
-        arrow.Text = section.collapsed and "+" or "−"
+        arrow.Text = section.collapsed and "+" or "в€’"
     end
     function section:SetCollapsed(value) setCollapsed(value) end
     function section:IsCollapsed() return section.collapsed end
@@ -5821,7 +5821,7 @@ local function gfCreateAction(window, props)
         Size = UDim2.fromOffset(28, 28),
         BackgroundColor3 = window._genfieldTheme.ElementBackground,
         BorderSizePixel = 0,
-        Text = tostring(props.text or props.Text or "⋯"),
+        Text = tostring(props.text or props.Text or "в‹Ї"),
         Font = Enum.Font.GothamSemibold,
         TextSize = 14,
         TextColor3 = window._genfieldTheme.TextColor,
@@ -6048,7 +6048,7 @@ local function gfDecorateWindow(window, settings)
         return configFolder .. "/" .. gfSanitizeName(name) .. ".json"
     end
     function window:GetPath(name)
-        return configFolder, configPath(name or self._genfieldConfiguration.fileName or "default")
+        return configFolder, configPath(name or window._genfieldConfiguration.fileName or "default")
     end
     function window:Get(flag)
         local control = self.Flags[flag] or RayfieldLibrary.Flags[flag]
@@ -6063,7 +6063,7 @@ local function gfDecorateWindow(window, settings)
         return ok
     end
     function window:Save(name)
-        name = gfSanitizeName(name or self._genfieldConfiguration.fileName or "default")
+        name = gfSanitizeName(name or window._genfieldConfiguration.fileName or "default")
         local data = {}
         for flag, control in pairs(self.Flags) do
             data[flag] = gfValueForSave(control)
@@ -6082,7 +6082,7 @@ local function gfDecorateWindow(window, settings)
         return false
     end
     function window:Load(name)
-        name = gfSanitizeName(name or self._genfieldConfiguration.fileName or "default")
+        name = gfSanitizeName(name or window._genfieldConfiguration.fileName or "default")
         local encoded = GenfieldMemoryConfigs[name]
         if not encoded and isfile and readfile then
             local ok, content = pcall(function()
@@ -6150,12 +6150,12 @@ local function gfDecorateWindow(window, settings)
     end
 
    if window._genfieldConfiguration.customFolder then
-        configFolder = "Genfield/" .. gfSanitizeName(self._genfieldConfiguration.customFolder)
+        configFolder = "Genfield/" .. gfSanitizeName(window._genfieldConfiguration.customFolder)
     end
 
-    if self._genfieldConfiguration.autoLoad == true then
+    if window._genfieldConfiguration.autoLoad == true then
         task.delay(1.5, function()
-            if not window.unloaded then window:Load(self._genfieldConfiguration.fileName or "default") end
+            if not window.unloaded then window:Load(window._genfieldConfiguration.fileName or "default") end
         end)
     end
 
